@@ -17,8 +17,10 @@ Never commit or push directly to `main`.
 ## Deployment
 
 Vercel project `my-site` (team "adarshshahi's projects") serves `www.adarshshahi.com`;
-`adarshshahi.com` redirects to it. Production deploys from `main`, so a merged pull
-request goes live automatically. Pull request branches get preview deployments.
+`adarshshahi.com` redirects to it. It is the only Vercel project linked to this repository.
+Production deploys from `main` (set in Vercel under Settings → Environments → Production →
+Branch Tracking), so a merged pull request goes live automatically. Pull request branches
+get preview deployments.
 
 ## Design notes
 
