@@ -171,6 +171,16 @@ h1 .c { display: inline-block; animation: rise 1.2s var(--ease) both; animation-
 @keyframes breathe { to { transform: scale(1.035); } }
 .bite { opacity: var(--night); transition: opacity .7s; }
 .stars { fill: var(--butter); opacity: var(--night); transition: opacity .7s; }
+/* the cartoon me: blinks, raises an eyebrow on hover, badges bob */
+.me-eyes { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite; }
+@keyframes blink { 0%, 93%, 100% { transform: none; } 95.5% { transform: scaleY(.1); } }
+.me-brow-up { transition: transform .5s var(--ease); }
+.art:hover .me-brow-up { transform: translateY(-6px); }
+.zap { transform-box: fill-box; transform-origin: 0 100%; animation: zap 2.6s var(--ease) infinite; }
+@keyframes zap { 0%, 60%, 100% { transform: none; opacity: 1; } 75% { transform: scale(.7); opacity: .4; } }
+.bob { animation: bob 6s ease-in-out infinite alternate; animation-delay: var(--bd, 0s); }
+@keyframes bob { to { transform: translateY(-10px); } }
+.twk { transform-box: fill-box; transform-origin: center; animation: twinkle 3.4s ease-in-out infinite; }
 .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s var(--ease) forwards; animation-delay: var(--dl, 1s); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
@@ -205,7 +215,7 @@ h1 .c { display: inline-block; animation: rise 1.2s var(--ease) both; animation-
 @keyframes hold { 50% { transform: translateY(9px); } }
 @keyframes wobble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(3deg); } }
 @keyframes twinkle { 0%, 100% { transform: scale(.4) rotate(0deg); opacity: .3; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
-.photo:hover .held { animation: none; transform: translateY(50px); }
+.photo:hover .held { animation: none; transform: translateY(46px); }
 .photo:hover .blk { animation: none; transform: none; transition: transform .6s var(--ease); }
 .photo figcaption { font-size: 14px; color: var(--soft); margin-top: 14px; }
 @media (max-width: 860px) {
