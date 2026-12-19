@@ -28,26 +28,16 @@
   });
 
   /* ── Light / dark toggle ──
-     The site keeps its own choice in data-mode, so a host page that sets
-     data-theme on <html> (like a preview window) can't undo the toggle. */
+     Light is the default on every visit. The choice lives in data-mode,
+     so a host page that sets data-theme on <html> can't override it. */
   const themeBtn = $('#theme');
-  const sysDark = matchMedia('(prefers-color-scheme: dark)');
-  const isDark = () => {
-    if (root.dataset.mode) return root.dataset.mode === 'dark';
-    if (root.dataset.theme === 'dark' || root.dataset.theme === 'light') return root.dataset.theme === 'dark';
-    return sysDark.matches;
-  };
+  const isDark = () => root.dataset.mode === 'dark';
   const syncLabel = () => themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
   syncLabel();
-  new MutationObserver(syncLabel).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-mode'] });
-  sysDark.addEventListener?.('change', syncLabel);
 
   themeBtn.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
-    const apply = () => {
-      root.dataset.mode = next;
-      try { localStorage.setItem('mode', next); } catch (e) {}
-    };
+    const apply = () => { root.dataset.mode = next; syncLabel(); };
     if (!document.startViewTransition || reduce) { apply(); return; }
     const r = themeBtn.getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;

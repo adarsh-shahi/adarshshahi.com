@@ -23,11 +23,9 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
   --night: 0;
 }
-/* Dark palette. Order of say: the site's own toggle (data-mode),
-   then a viewer's data-theme, then the system setting (.sys-dark). */
-:root[data-mode=dark],
-:root[data-theme=dark]:not([data-mode]),
-:root.sys-dark:not([data-theme]):not([data-mode]) {
+/* Dark palette: only when the visitor turns it on with the toggle.
+   The system setting and a host's data-theme are ignored on purpose. */
+:root[data-mode=dark] {
   color-scheme: dark;
   --bg: #141318;
   --paper2: #1B1A20;
