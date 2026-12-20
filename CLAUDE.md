@@ -1,7 +1,7 @@
 # adarshshahi.com
 
 Personal website for Adarsh Shahi. Plain HTML, CSS and JavaScript with no build step:
-`index.html`, `styles.css`, `script.js`, `favicon.svg`.
+`index.html`, `styles.css`, `script.js`, `sky.js`, `favicon.svg`.
 
 ## Git workflow (always follow)
 
@@ -30,4 +30,10 @@ get preview deployments.
   visit only. The theme lives in `data-mode` on `<html>`; colours are plain CSS values
   (not `light-dark()`), so a host page that forces `color-scheme` or `data-theme`
   can't override them.
-- Respect `prefers-reduced-motion`: every animation is turned off under it.
+- The hero sits on a live sunset sky: realistic, slowly drifting orange-lit clouds drawn
+  with a WebGL shader in `sky.js` (a CSS gradient is the fallback). Adarsh wants real-looking
+  clouds here, not cartoon ones. Hero text and the nav at the top are light on the sky.
+- The cartoon stickman of Adarsh (white round head, curly brown hair, yellow hoodie, smug
+  smirk) appears in the hero and the about section; his head is one shared SVG (`#me-head`).
+- Respect `prefers-reduced-motion`: every animation is turned off under it (the sky draws
+  one still frame).
