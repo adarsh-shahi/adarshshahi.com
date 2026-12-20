@@ -17,6 +17,8 @@
   --mk1: #FFD3BA;
   --mk2: #DCD3FF;
   --mk3: #CFE6CC;
+  --cloud: #FFFDF9;
+  --cloud-sh: #EE9A73;
 
   --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -40,6 +42,8 @@
   --mk1: rgba(235,169,138,.35);
   --mk2: rgba(168,152,232,.35);
   --mk3: rgba(152,196,147,.35);
+  --cloud: #4A4458;
+  --cloud-sh: #2C2936;
   --night: 1;
 }
 
@@ -178,6 +182,11 @@ h1 .c { display: inline-block; animation: rise 1.2s var(--ease) both; animation-
 .art:hover .me-brow-up { transform: translateY(-6px); }
 .zap { transform-box: fill-box; transform-origin: 0 100%; animation: zap 2.6s var(--ease) infinite; }
 @keyframes zap { 0%, 60%, 100% { transform: none; opacity: 1; } 75% { transform: scale(.7); opacity: .4; } }
+/* clouds drift across the sun from left to right, then loop; at rest they sit at --b */
+.cloud { transform: translateX(var(--b)); animation: drift var(--t) linear infinite; animation-delay: var(--dd); }
+@keyframes drift { from { transform: translateX(-260px); } to { transform: translateX(560px); } }
+.sway { animation: sway 9s ease-in-out infinite alternate; animation-delay: var(--sd, 0s); }
+@keyframes sway { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
 .bob { animation: bob 6s ease-in-out infinite alternate; animation-delay: var(--bd, 0s); }
 @keyframes bob { to { transform: translateY(-10px); } }
 .twk { transform-box: fill-box; transform-origin: center; animation: twinkle 3.4s ease-in-out infinite; }
