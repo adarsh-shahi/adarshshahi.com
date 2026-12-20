@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adarsh Shahi</title>
-<meta name="claude:search" content="A minimal personal website for Adarsh Shahi, Manager of Product Development at medtigo: cream paper, large serif type and a cartoon stickman of Adarsh with arms crossed in front of a pastel sun. Visitors read a short about section illustrated with a cartoon stickman of Adarsh, in a yellow hoodie, stacking blocks, browse projects with hover previews and find contact links. It works like a personal portfolio or homepage, with light and dark modes.">
+<meta name="claude:search" content="A minimal personal website for Adarsh Shahi, Manager of Product Development at medtigo: cream paper, large serif type and a cartoon stickman of Adarsh with arms crossed in front of a pastel sun with drifting clouds. Visitors read a short about section illustrated with a cartoon stickman of Adarsh, in a yellow hoodie, stacking blocks, browse projects with hover previews and find contact links. It works like a personal portfolio or homepage, with light and dark modes.">
 <meta name="description" content="Adarsh Shahi, Manager of Product Development at medtigo. I lead product development, turning ideas into software people genuinely enjoy using.">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -61,7 +61,7 @@
     </div>
 
     <div class="art" id="art">
-      <svg viewBox="0 0 520 560" role="img" aria-label="Illustration: Adarsh as a cartoon stickman with a round white head, curly brown hair and a yellow hoodie, arms crossed with a confident smirk, in front of a peach sun with small code, phone and spark badges floating around him">
+      <svg viewBox="0 0 520 560" role="img" aria-label="Illustration: Adarsh as a cartoon stickman with a round white head, curly brown hair and a yellow hoodie, arms crossed with a confident smirk, in front of a peach sun with clouds drifting across it and small code, phone and spark badges floating around him">
         <defs>
           <g id="me-head">
             <circle r="96" fill="#fff" stroke="#1D1B19" stroke-width="7"/>
@@ -100,6 +100,8 @@
               <path d="M30 46l7 8" fill="none" stroke="#1D1B19" stroke-width="4" stroke-linecap="round"/>
             </g>
           </g>
+          <path id="cloud" d="M8 40a18 18 0 0 1 10 -30a28 28 0 0 1 52 -8a22 22 0 0 1 40 14a16 16 0 0 1 6 24Z"/>
+          <clipPath id="sky"><circle cx="262" cy="262" r="206"/></clipPath>
         </defs>
 
         <g class="stars">
@@ -109,6 +111,32 @@
         <g class="lay" data-depth="8">
           <circle class="sun" cx="262" cy="262" r="206" fill="var(--peach)"/>
           <circle class="bite" cx="330" cy="200" r="170" fill="var(--bg)"/>
+          <!-- clouds drifting across the sun, clipped to its disc -->
+          <g clip-path="url(#sky)">
+            <g class="cloud" style="--b:70px; --t:58s; --dd:-20s"><g transform="translate(0 92) scale(1.25)">
+              <use href="#cloud" fill="var(--cloud-sh)" y="7"/><use href="#cloud" fill="var(--cloud)"/>
+            </g></g>
+            <g class="cloud" style="--b:330px; --t:44s; --dd:-31s"><g transform="translate(0 168) scale(.9)">
+              <use href="#cloud" fill="var(--cloud-sh)" y="7"/><use href="#cloud" fill="var(--cloud)"/>
+            </g></g>
+            <g class="cloud" style="--b:120px; --t:70s; --dd:-8s"><g transform="translate(0 268) scale(1.6)">
+              <use href="#cloud" fill="var(--cloud-sh)" y="7"/><use href="#cloud" fill="var(--cloud)"/>
+            </g></g>
+            <g class="cloud" style="--b:360px; --t:52s; --dd:-44s"><g transform="translate(0 330) scale(1.1)">
+              <use href="#cloud" fill="var(--cloud-sh)" y="7"/><use href="#cloud" fill="var(--cloud)"/>
+            </g></g>
+          </g>
+        </g>
+        <!-- a couple of ink-outline clouds outside the sun -->
+        <g class="lay" data-depth="-20">
+          <g class="sway" style="--sd:-2s"><g transform="translate(372 52) scale(.7)">
+            <use href="#cloud" fill="var(--paper2)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+          </g></g>
+        </g>
+        <g class="lay" data-depth="14">
+          <g class="sway" style="--sd:-6s"><g transform="translate(-6 366) scale(.85)">
+            <use href="#cloud" fill="var(--paper2)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+          </g></g>
         </g>
         <g class="lay" data-depth="-6">
           <circle class="draw" pathLength="1" cx="278" cy="248" r="206" fill="none" stroke="var(--ink)" stroke-width="1.4" style="--dl:.9s"/>
