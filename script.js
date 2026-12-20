@@ -127,18 +127,6 @@
 
   /* ── Pointer niceties (desktop only) ── */
   if (fine && !reduce) {
-    // hero shapes drift apart from their outlines as the mouse moves
-    const art = $('#art');
-    const layers = $$('.lay', art);
-    addEventListener('pointermove', e => {
-      const nx = e.clientX / innerWidth - 0.5;
-      const ny = e.clientY / innerHeight - 0.5;
-      layers.forEach(l => {
-        const d = +l.dataset.depth;
-        l.style.transform = `translate(${nx * d}px, ${ny * d}px)`;
-      });
-    }, { passive: true });
-
     // project preview that follows the pointer
     const pv = $('.pv');
     const pvT = $('.pv-t');
